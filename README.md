@@ -1,5 +1,5 @@
 # BriefReady (prototype)
-
+prototype link: https://briefready-77ox.onrender.com
 Turns a pasted client–developer chat into a project brief where only requirements
 **approved by both parties for the same version** are Committed.
 
