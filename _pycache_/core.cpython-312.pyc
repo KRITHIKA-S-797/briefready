@@ -1,1 +1,197 @@
+Ë
+    ã(k|  ã                   ó   — d Z ddlZddlZ edj	                  «       «      Zd„ Zd„ Z d„ Zd „ Z	d„ Z
+d	„ Z
+d
+Zd
+Z
+d„ Zd
+„ Zd„ Zdd„Zd„ Zy)zNBriefReady core: processor, evidence checks, approval detector, ledger, brief.é    Nz¶a an the i we you to of for is are be it on in and or that this with will can could should now too some then so just me my our your as at by do does want need like please okay ok yesc           
+      ó’   — t        j                  ddt        j                  dd| j                  «       «      «      j                   «       S )Nz\s+Ú u
+   [^a-z0-9â‚¹ ])ÚreÚsubÚlowerÚstrip©Úts    ú9C:\Users\krithika\Downloads\briefready\briefready\core.pyÚnormr      s1   € ”B—F‘F˜6 3¬¯©Ð/?ÀÀaÇgÁgÃiÓ(PÓQ×WÑWÓYÐ
+Yó    c                 ó|   — t        j                  t        | «      j                   «       «      j	                  «       d d S )Né   )Ú hashlibÚsha1r   ÚencodeÚ	hexdigestr	   s    r
+   Úvidr       s+   € ”7—<‘<¤ Q£ §¡Ó 0Ó1×;Ñ;Ó=¸b¸qÐAÐAr
+   c                 ól   — t        | «      j                  «       D ch c]
+  }|t        vsŒ|’Œ c}S c c}w )N)r   ÚsplitÚSTOP)r
+   Úws     r
+   Útoksr      s)   € ¤ Q£ §
+¡
+¤ÓA¡˜1°1¼D²=’Q ÑAÐ
+AùÒAs   œ
+1ª1c                 ó^   — t        j                  dd| «      } t        j                  dd| «      S )Nz[\w.+-]+@[\w-]+\.[\w.]+z [EMAIL]z\+?\d[\d\s-]{8,}\dz [PHONE])r   r   r	   s    r
+   Úredactr   
+   s)   € Ü
+‰Ð)¨9°aÓ8€AÜ
 
+6‰6Ð'¨°AÓ
+6Ð6r
+   c                 óø  — g }| j                  «       D ]ä  }t        j                  d|«      }|sŒ|j                   d«      j	                  «       }t        j
+                  d|t        j                  «      rdn(t        j
+                  d|t        j                  «      rdnd }|sŒŽ|j                  t        d t        |«      dz   › t        |«      dz   |||j                   d«      j	                  «       ¬	«      «       Œæ |S )
+Nz\s*([^:]{1,30}):\s*(.+)é   zclient|customerÚClientzdev|freelanc|engineerÚ	DeveloperÚMé   )ÚidÚseqÚsenderÚroleÚtext)
+Ú
+splitlinesr   ÚmatchÚgroupr   ÚsearchÚIÚappendÚdictÚlen)r&   ÚmsgsÚlineÚmÚsr%   s         r
+   Úparser3      sÊ   € Ø
+
+€DØ—‘Ö!ˆÜH‰HÐ/°Ó6ˆÙ(Ø
+G‰GA‹J×ÑÓˆÜŸ9™9Ð%6¸¼2¿4¹4Ô@‰xÜ Ÿi™iÐ(?ÀÄBÇDÁDÔI‰{Ètð 	
+â
+—‘œT q¬¨T«°1©¨
+Ð%6¼CÀ»IÀa¹KÐPQÐX\Ðcd×cjÑcjÐklÓcm×csÑcsÓcuÔvÕwð
+ "ð €Kr
+   c                 ó¤  — | j                  «       j                  «       }|j                  d«      st         j                  d|«      ryt         j
+                  d|«      ryt         j
+                  d|«      ry t         j
+                  d|«      ry	t         j
+                  d
+|«      ry
+t
+        t        |«      «      dk  rt         j
+                  d
+|«      ryy)NÚ?z3(can|could|should|shall|do|does|would) (we|i|you)\bÚQuestionz3\b(if|only if|provided|unless|as long as|depends)\bÚ
+Conditionalzd(don'?t|do not) (want|need)|no need|not (needed|required)|\bno,|\bdrop (it|that)|\bremove\b|\brejectÚRejectz.think about it|let'?s see|maybe|later|not sureúNot an approvalz¯sounds good|i approve|approved|agreed|go ahead|\byes\b|okay,? i('| wi)ll|i('| wi)ll (include|add|implement|do)|i can (implement|add|do)|works for me|confirmed|perfect|\bdeal\bÚ Approver!   z4\b(fine|ok|okay|alright|hmm|sure|that should work)\bÚ	AmbiguousÚOther)r    r   Úendswithr   r(   r*   r.   r   )r
+   Úls     r
+   Úclassifyr?      s²   € Ø	 ‰ ‹	‰Ó€AØ ‡zz#„œ"Ÿ(™(Ð#YÐ[\Ô]ÐfpÜ 	‡yyÐGÈÔ KÐTaÜ 	‡yyÐxÐz{Ô |ð  FNÜ 	‡yyÐBÀAÔ FÐO`Ü 	‡yyð  Dð  FGô  Hð  QZÜ 
+Œ4‹7ƒ|qÒ œRŸY™YÐ'^Ð`aÔbÐkvØ
+r
+   zAenough|must|should|include|add|support|\bneed|\bwant|require|havez0^(can|could) (we|you) (please )?(add|include)\s+c                 óÌ   — t        j                  t        d| j                   «       t         j                  ¬«      j                   d«      } | r| d   j
+                  «       | dd  z   S | S )NzAdd )Úflagsz ?.!r   r   )r   r   ÚADD_Qr   r+   Úupperr	   s    r
+   ÚcleanrD   (   sM   € Ü
+‰Œuf˜aŸg™g›i¬r¯t©tÔ4×:Ñ:¸6ÓB€AÙ#$ˆ1ˆQ‰4:‰:‹<˜!˜A˜B˜%Ñ
+Ð+¨!Ð+r
+   c                  óö   — ||v }t        t        j                  d|j                   «       «      «      }t	        | «      t	        |«      }}t
+        ||z  «      t
+        dt
+        |«      «      z
+  } |r | dk\  rdnd}||fS )Nz\b(not|no|never)\b|n'tr   ç333333ã?Ú	SupportedÚInsufficient) Úboolr   r*   r    r   r.   Úmax)	Úreq_textÚquoteÚsourceÚl1ÚnegÚrtÚqtÚratioÚevs	            r
+   ÚverifyrT   -   sl   € Ø	&ˆ€BÜ
+Œry‰yÐ2°E·K±K³MÓBÓ
+C€CÜ
+(‹^œT %›[ˆ€BÜR‘ ‹Lœ3˜q¤# b£'›?Ñ*€EÙ˜u¨š{‰°€BØ
+
+ˆsˆ7€Nr
+   c                 ó  — | d   d   }| d   ry|d   dk7  s|d    ry|d	   j                  d
+«      r|d	   j                  d
+«      ryt        d
+„ | d   d d D «       «      s| d   ry|d	   j                  d
+«      ry|d	   j                  d
+«      ryy)NÚverséÿÿÿÿÚrejectedÚRejectedrS   rG   ÚreviewúNeeds clarificationÚokr   r   Ú	Committedc              3   óp   K  — | ].  }|d    j                  d«      xr |d    j                  d«      –— Œ0 y­w)r\   r   r   N)Úget©Ú.0Úxs     r
+   Ú	<genexpr>zstatus.<locals>.<genexpr>:   s3   è ø€ Ð
+VÁ~À!ˆ1ˆT‰7;‰;xÓ
+ Ò
+= Q t¡W§[¡[°Ó%=Ó
+=Á~ùs   ‚46ÚchangezChange pendingzClient-approvedzDeveloper-approvedÚProposed)r_   Úany)ÚrÚvs     r
+   Ústatusri   5   s   € Ø	ˆ&‰	"‰
+€AØ ˆ‚}˜ZØ ˆw+Ò   8¢Ð5JØ ˆw‡{{8Ô   4¡§¡¨[Ô!9À+Ü 
+Ñ
+VÀqÈÁyÐQTÐRTÁ~Ó
+VÔ VÐZ[Ð\dÒZeÐn~Ø ˆw‡{{8Ô Ð%6Ø ˆw‡{{;Ô Ð(<Ø
+r
+   c           
+      óN  ‡
+‡‡
+‡— |r
+t        | «      } t        | «      g g g f\  }ŠŠ
+}d Šdˆ
+fd„	Š
+ˆˆfd„}ˆ
+ˆfd„}|D ]¹  }t        |d   «      |d   |d   }	}} | d v r ||	«      }
+|
+€q| dk(  r< |t         |t	        j
+                  d	d|	«      ¬
+«      «      }
+d
+|
+d<    ‰
+d||
+|d
+«       |
+Šn/|j
+                  t         |d   |	| › d¬«      «        ‰
+| |d |d«       Œœ|
+Š ‰
+| ||
+|«       | dk(  rd
+|
+d   d   d   |<   Œ½| dk(  r5t        |
+«      dk(  r!|j
+                  t         |d   |	d¬«      «       Œñd
+|
+d<   Œ÷|j
+                  t         |d   |	| › d|
+d   › d¬«      «       Œ"| dk(  rN ‰
+d|d |«       t	        j                  t        |	j                  «       t        j                  «      sŒk ||«      ŠŒu| dk(  r
+ ‰
+d|d |«       Œ‡t	        j                  t        |	t        j                  «      sŒ² ||«      ŠŒ¼ ‰D ]  }
+t        |
+«      |
+d<   Œ t         |‰‰
+|t        ‰«      ¬«      S )NÚ c           
+      ó”   •— ‰j                  t        dt        ‰«      dz   › | ||r|d   nd |r
+|d   d   d   nd |d   |¬ «       «       y )NÚEr   r"   rV   rW   r   ) r"   ÚtypeÚactorÚreqÚ versionÚmsgÚnote)r,   r-   r.   )Úkindro   rg   r1   rs   Úledgers        €r
+   rS   zanalyze.<locals>.evD   sW   ø€ Ø
+‰
+”d ¤# f£+¨a¡- Ð1¸ÀEÑZ[ÈqÐQUÊwÐaeÙ;< 1 V¡9¨R¡=°Ò#7À$ÈAÈdÉGÐZ^ô`õ 	ar
+   c                 óÀ   •— d\  }}‰D ]5  }t        t        | «      t        |d   d   d   «      z  «      }||kD  sŒ2||}}Œ7 |r|S t        t        | «      «      dk  r‰S d S )N)Nr   rV   rW   r&   r!   )r.   r   ) r
+   ÚbestÚscorerg   r2   ÚfocusÚreqss         €€r
+   Útargetzanalyze.<locals>.targetH   sm   ø€ Ø‰
+ˆˆeÛˆAÜ”D˜“Gœd 1 V¡9¨R¡=°Ñ#8Ó9Ñ9Ó:ˆAØ5‹y¨¨1 ™$ð ñ ˜ÜœD ›G›¨Ò)ˆuÐ3¨tÐ3r
+   c           
+      óÆ  •— t        | d   «      }‰D ]Æ  }t        |«      t        |d   d   d   «      }}|sŒ%|sŒ(t        ||z  «      t         t        |«      t        |«      «      z
+  dk\  sŒYt	        |«      |d   d   d   k7  rTt
+        || d   | d   «      \  }}|d   j
+                  t        t	        |«      || d   i ||¬ «      «        ‰ d| d	   || d
+«       |c S  t
+        || d   | d   «      \  }}t        d
+t        ‰«      dz   › d
+t        d„ ‰D «       «      t        t	        |«      || d   i ||¬ «      g¬«      }‰j
+                  |«        ‰ d| d	   || d| d   › «       |S )Nr&   rV   rW   rF   r   r"   )r   r&   rr   r\   rS   rZ   Ú
+NewVersionr%   z%text changed -> fresh approval neededÚRr   Fc              3   ó8   K  — | ]  }t        |«      d k(  –— Œ y­w)r]   N)ri   r`   s     r
+   rc   z+analyze.<locals>.propose.<locals>.<genexpr>[   s   è ø€ ÐAiÑdhÐ_`Ä&ÈÃ)È{ÕBZÑdhùs   ‚)r"   rX   rd   rV   Ú Proposezquote=)	rD   r   r.   Úminr   rT   r,   r-   rf   )	r1   Útxtrg   ÚaÚbÚeÚnrS   rz   s	          €€r
+   Ú proposezanalyze.<locals>.proposeP   so  ø€ ÜAf‘IÓˆÛˆAÜ˜“9œd 1 V¡9¨R¡=°Ñ#8Ó9ˆqˆAÚ’Qœ3˜q 1™u›:¬¬C°«F´C¸³FÓ(;Ñ;¸rÓAÜs“8˜q ™y¨™}¨UÑ3Ò3Ü! # q¨¡y°!°F±)Ó<‘DAqØf‘I×$Ñ$¤T¬c°#«h¸SÀaÈÁgÐRTÐYZÐcdÔ%eÔfÙ| Q v¡Y°°1Ð6]Ô^Ø’ð ô c˜1˜V™9 a¨¡iÓ0‰ˆˆ1Üaœ˜D›	 !™
+}Ð%°¼cÑAiÑdhÓAiÓ>iÜ¤ C£¨s¸¸$¹ ÀBÈ1ÐUVÔWÐXô
+Zˆà
+‰
+AŒ™˜9 a¨¡i°°A¸ÀÀ$Á ¸yÐ7IÔJØˆr
+   r&   r%   )r:   r7   r;   r8   r8   z-(?i)^no,?\s*|i (don'?t|do not) (want|need)\s*)r&   TrX   Úexcludedr"   z: no clear target)rr   r&   Úwhyz	no targetr:   rV   rW   r\   r]   z,Reject after commit: treat as change requestz: needs human review (Ú)r6   r9   ri   )Úmessagesrz   ru   rZ   Úbrief)rk   )r   r3   r?   r-   r   r   r,   ri   r(   rB   r   r+   r*   Ú PROPOSErŒ   )r&   Ú	redact_onr/   rZ   r{   r‡   r1   Úcrƒ   r
+   rg   rS   ry   ru   rz   s              @@@@r
+   Ú analyzer   ?   s2  û€ Ù œ ›$Ü!& t£¨b°"°bÐ!8Ñ€Dˆ$˜Ø€Eõaõ4õô  ˆÜ˜1˜V™9Ó% q¨¡y°!°F±)ˆaˆ1ˆØ
+ÐAÒ
+AÙq“	ˆAØˆyØ˜’=Ù¤ Q¬R¯V©VÐ4dÐfhÐjkÓ-lÔ mÓnAØ$(Aj‘M©"¨X°q¸!¸QÀ
+Ô*KÐUVÉUà—M‘M¤$¨1¨T©7¸À1À#ÐEVÐ@WÔ"XÔYÑ[]Ð^_ÐabÐdhÐjkÐmxÔ[yØØˆE‘r˜!˜Q  1”~ØIŠ~¸˜q ™y¨™}¨TÑ2°1Ò5Øh’Ü˜!“9 
+Ò+¨V¯]©]¼4ÀAÀdÁGÐRSð  ZHô  <Iõ  .JØ&*a˜
+’mØ—-‘-¤¨¨4©°qÀÀÐCYÐZ[Ð\`ÑZaÐYbÐbcÐ>dÔ eÖfØ
+*Š_Ùˆz˜1˜d AÔ&Üx‰xœ˜qŸw™w›y¬"¯$©$Ö/¹À»²Ø
+Ð#Ò
+#¡RÐ(9¸1¸dÀAÖ%FÜ
+Y‰Y”w ¤2§4¡4Ö
+(±'¸!³*ª%ð+ ó. ˆ¤¨£1X’;ˆTÜ
+˜ D°ÀÌeÐTXËkÔ
+ZÐZr
+   c           	      óø  — g g g g g dœ}| D ]ì  }|d   |d   d   }}|dk(  r!|d   j                  |d   › d |d   › d	«       Œ6|d
+k(  r|d
+   j                  |d   › d«       ŒV|d
+k(  r|d
+   j                  |d   «       Œs|d   d d D ]L  }|d   j                  d«      sŒ|d   j                  d«      sŒ-|d   j                  |d   › d |d   › d	«       ŒN |d   j                  |d   › d|› d|d   › d«       Œî |S )N)r]   re   r[   ÚExcludedÚ	Suggestedri   rV   rW   r]   r&   z (vr   rŠ   rY   r’   z
+ (rejected)r[   r\   r   r   re   z [z, vÚ])r,   r_   )rz   r„   rg   r2   rh   rb   s         r
+   rŒ   rŒ   {   s;  € Ø bÀÐQSÐbdÑe€AÛ
+ˆØ‰{˜A˜f™I b™Mˆ1ˆØ
+
+Ò
+˜Q˜{™^×2Ñ2°a¸±i°[ÀÀAÀeÁHÀ:ÈQÐ3OÕPØ
+*Š_˜a 
+™m×2Ñ2°a¸±i°[À
+Ð3LÕMØ
+Ð'Ò
+'¨Ð+@Ñ)A×)HÑ)HÈÈ6ÉÕ)Sàv‘Y˜s “^ØT‘7—;‘;˜xÕ(¨Q¨t©W¯[©[¸Õ-EÀqÈÁ~×G\ÑG\Ð`aÐbhÑ`iÐ_jÐjmÐnoÐpuÑnvÐmwÐwxÐ]yÕGzð $à
+ˆj‰M× Ñ  A f¡I ;¨b°°°3°q¸±x°jÀÐ!BÕCð ð 
+€Hr
+   )F)Ú __doc__r   r   Úsetr   r   r   r   r   r   r3   r?   r   rB   rD   rT   ri   r   rŒ   © r
+   r
+   Ú<module>r˜      sn   ðÙ Tß á 
+ð  D÷  Jñ  Jó  Ló  M€â YÚ AÚ Aò7ò
+	òð 
+O€ Ø;€ò,ò
+òó9[óx
+
+r
+   
