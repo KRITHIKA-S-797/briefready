@@ -1,1 +1,38 @@
-
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefReady</title>
+<style>
+:root{--bg:#f6f7f4;--ink:#1d2421;--mut:#5d6a64;--line:#cdd5cf;--ok:#1f6f4a;--warn:#9a5b00;--bad:#a3301f;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#141a17;--ink:#e8eee9;--mut:#9aa8a0;--line:#2c3832;--ok:#5cc593;--warn:#e0a34a;--bad:#ef7f6e;--card:#1c2420}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}h1{font-size:2rem;margin:0}h2{font-size:1.15rem;margin:26px 0 8px}
+p.sub{color:var(--mut);margin:4px 0 20px}textarea{width:100%;min-height:200px;padding:12px;font:15px/1.5 ui-monospace,Menlo,monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px}
+button{font:inherit;padding:8px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:4px;cursor:pointer}button.ghost{background:none;color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.box{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);padding:10px 14px}
+.Committed{border-left-color:var(--ok)}.Excluded{border-left-color:var(--bad)}.Proposed,.Needs{border-left-color:var(--warn)}
+ul{margin:6px 0;padding-left:18px}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+small,.mut{color:var(--mut)}.note{font-size:.85rem;color:var(--mut);margin-top:24px}
+</style></head><body><main>
+<h1>BriefReady</h1>
+<p class="sub">Paste a client–developer chat. Only requirements both sides approved, in the same version, become committed scope.</p>
+<form method="post" action="/analyze">
+<textarea name="conversation" aria-label="Conversation" placeholder="Client: ...&#10;Developer: ...">{{ text }}</textarea>
+<p><label><input type="checkbox" name="redact"> Mask emails and phone numbers before analysis</label></p>
+<button>Analyze conversation</button></form>
+<p class="note">Lines must start with a sender label containing "Client" or "Developer". Sender roles come from your labels; they are not authenticated.</p>
+{% if res %}
+<h2>Project brief</h2><div class="grid">
+{% for sec, items in res.brief.items() %}<div class="box {{ sec.split()[0] }}"><strong>{{ sec }}</strong>
+{% if items %}<ul>{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul>{% else %}<p class="mut">None</p>{% endif %}</div>{% endfor %}</div>
+<h2>Needs human review</h2>
+{% if res.review %}<ul>{% for r in res.review %}<li><b>{{ r.msg }}</b> “{{ r.text }}” <small>{{ r.why }}</small></li>{% endfor %}</ul>{% else %}<p class="mut">Nothing flagged.</p>{% endif %}
+<h2>Requirements and evidence</h2><div class="wrap"><table><tr><th>ID</th><th>Status</th><th>Current text</th><th>Version</th><th>Evidence</th><th>Approved by</th></tr>
+{% for r in res.reqs %}{% set v = r.vers[-1] %}<tr><td>{{ r.id }}</td><td>{{ r.status }}</td><td>{{ v.text }}</td><td>{{ v.vid }}</td><td>{{ v.ev }} · {{ v.msg }}</td><td>{{ v.ok.keys()|list|join(', ') or 'nobody' }}</td></tr>{% endfor %}</table></div>
+<h2>Scope ledger (append-only)</h2><div class="wrap"><table><tr><th>Event</th><th>Type</th><th>Actor</th><th>Req</th><th>Version</th><th>Message</th><th>Note</th></tr>
+{% for e in res.ledger %}<tr><td>{{ e.id }}</td><td>{{ e.type }}</td><td>{{ e.actor }}</td><td>{{ e.req or '-' }}</td><td>{{ e.version or '-' }}</td><td>{{ e.msg }}</td><td>{{ e.note }}</td></tr>{% endfor %}</table></div>
+{% endif %}
+<h2>Saved runs</h2>
+{% for r in runs %}<a href="/run/{{ r[0] }}">Run {{ r[0] }}</a> <small>{{ r[1] }}</small><br>{% else %}<p class="mut">No runs yet.</p>{% endfor %}
+<form method="post" action="/delete" onsubmit="return confirm('Delete all saved data?')"><p><button class="ghost">Delete all data</button></p></form>
+</main></body></html>
